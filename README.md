@@ -1,6 +1,10 @@
 Snowagent Module for Snow Agent v7
 ==================================
 
+## Upstream
+
+The canonical Composer package is **tuxudo/snowagent**. This GitHub repository may hold a working tree or PR branch against [tuxudo/snowagent](https://github.com/tuxudo/snowagent).
+
 Reports back on how the Snow Software agent is configured.
 
 
