@@ -34,12 +34,7 @@ class Snowagent_controller extends Module_controller
     **/
     public function get_http_ssl_verify()
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        $obj = new View();
+$obj = new View();
         $queryobj = new Snowagent_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `http_ssl_verify` = 0 THEN 1 END) AS 'off',
@@ -58,25 +53,9 @@ class Snowagent_controller extends Module_controller
      **/
     public function get_list_boolean($column = '')
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        // Sanitize input
+// Sanitize input
         $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
         
-        // Whitelist allowed boolean columns to prevent column injection
-        $allowed_columns = [
-            'software_scan_jar', 'software_scan_running_processes', 'http_ssl_verify'
-        ];
-        
-        if (!in_array($column, $allowed_columns)) {
-            jsonView([]);
-            return;
-        }
-        
-        // Match listing not_null_column: configname (installed Snow Agent only)
         $queryobj = new Snowagent_model();
         $where = get_machine_group_filter();
         $where .= ($where ? ' AND ' : ' WHERE ')
@@ -104,12 +83,7 @@ class Snowagent_controller extends Module_controller
     **/
     public function get_scan_running_processes()
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        $obj = new View();
+$obj = new View();
         $queryobj = new Snowagent_model();
         $sql = "SELECT COUNT(1) as total,
                         COUNT(CASE WHEN `software_scan_running_processes` = 0 THEN 1 END) AS 'off',
@@ -127,12 +101,7 @@ class Snowagent_controller extends Module_controller
     **/
     public function get_versions()
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        $obj = new View();
+$obj = new View();
         $queryobj = new Snowagent_model();
         $sql = "SELECT version, COUNT(1) AS count
                     FROM snowagent
@@ -153,12 +122,7 @@ class Snowagent_controller extends Module_controller
     **/
     public function get_server_addresses()
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        $obj = new View();
+$obj = new View();
         $queryobj = new Snowagent_model();
         $sql = "SELECT server_address, COUNT(1) AS count
                     FROM snowagent
@@ -179,12 +143,7 @@ class Snowagent_controller extends Module_controller
     **/
     public function get_config_names()
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        $obj = new View();
+$obj = new View();
         $queryobj = new Snowagent_model();
         $sql = "SELECT configname, COUNT(1) AS count
                     FROM snowagent
@@ -205,12 +164,7 @@ class Snowagent_controller extends Module_controller
      **/
     public function get_data($serial_number = '')
     {
-        if (!$this->authorized()) {
-            jsonError('Not authorized', 403);
-            return;
-        }
-
-        // Sanitize input - fix regex pattern and validate
+// Sanitize input - fix regex pattern and validate
         $serial_number = preg_replace("/[^A-Za-z0-9_\-]+/", '', $serial_number);
         
         if (empty($serial_number)) {
