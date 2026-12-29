@@ -41,7 +41,7 @@ $obj = new View();
                         COUNT(CASE WHEN `http_ssl_verify` = 1 THEN 1 END) AS 'on'
                         from snowagent
                         LEFT JOIN reportdata USING (serial_number)
-                        WHERE ".get_machine_group_filter('');       
+                        ".get_machine_group_filter();       
         $obj->view('json', array('msg' => current($queryobj->query($sql))));
     }
     
@@ -90,7 +90,7 @@ $obj = new View();
                         COUNT(CASE WHEN `software_scan_running_processes` = 1 THEN 1 END) AS 'on'
                         from snowagent
                         LEFT JOIN reportdata USING (serial_number)
-                        WHERE ".get_machine_group_filter('');       
+                        ".get_machine_group_filter();       
         $obj->view('json', array('msg' => current($queryobj->query($sql))));
     }
     
@@ -106,7 +106,7 @@ $obj = new View();
         $sql = "SELECT version, COUNT(1) AS count
                     FROM snowagent
                     LEFT JOIN reportdata USING (serial_number)
-                    WHERE ".get_machine_group_filter('')." 
+                    ".get_machine_group_filter()." 
                     AND version IS NOT NULL 
                     AND version != ''
                     GROUP BY version
@@ -127,7 +127,7 @@ $obj = new View();
         $sql = "SELECT server_address, COUNT(1) AS count
                     FROM snowagent
                     LEFT JOIN reportdata USING (serial_number)
-                    WHERE ".get_machine_group_filter('')." 
+                    ".get_machine_group_filter()." 
                     AND server_address IS NOT NULL 
                     AND server_address != ''
                     GROUP BY server_address
@@ -148,7 +148,7 @@ $obj = new View();
         $sql = "SELECT configname, COUNT(1) AS count
                     FROM snowagent
                     LEFT JOIN reportdata USING (serial_number)
-                    WHERE ".get_machine_group_filter('')." 
+                    ".get_machine_group_filter()." 
                     AND configname IS NOT NULL 
                     AND configname != ''
                     GROUP BY configname
