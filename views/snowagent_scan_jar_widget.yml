@@ -2,7 +2,7 @@ type: button
 widget_id: snowagent_scan_jar-widget
 api_url: /module/snowagent/get_list_boolean/software_scan_jar
 i18n_title: snowagent.software_scan_jar
-i18n_tooltip: "Blue: JAR scan off. Green: on. Yellow: unknown."
+i18n_tooltip: snowagent.tooltips.scan_jar
 icon: fa-coffee
 listing_link: /show/listing/snowagent/snowagent
 buttons:

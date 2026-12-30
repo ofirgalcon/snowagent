@@ -2,7 +2,7 @@ type: button
 widget_id: snowagent_http_ssl_verify-widget
 api_url: /module/snowagent/get_list_boolean/http_ssl_verify
 i18n_title: snowagent.http_ssl_verify
-i18n_tooltip: "Yellow: SSL verify off. Green: on."
+i18n_tooltip: snowagent.tooltips.http_ssl_verify
 icon: fa-search
 listing_link: /show/listing/snowagent/snowagent
 buttons:

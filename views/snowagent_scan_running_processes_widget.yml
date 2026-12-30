@@ -2,7 +2,7 @@ type: button
 widget_id: snowagent_scan_running_processes-widget
 api_url: /module/snowagent/get_list_boolean/software_scan_running_processes
 i18n_title: snowagent.software_scan_running_processes
-i18n_tooltip: "Blue: process scan off. Green: on."
+i18n_tooltip: snowagent.tooltips.scan_running_processes
 icon: fa-qrcode
 listing_link: /show/listing/snowagent/snowagent
 buttons:
